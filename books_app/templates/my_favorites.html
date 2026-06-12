@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}My favorites{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 760px;">
+	<div class="d-flex justify-content-between align-itens-center mb-4">
+		<h4 class="fw-bold mb-0">{{ user.first_name }}'s Favorite Books</h4>
+		<a href="/books/" class="text-muted small">All Books</a>
+	</div>
+
+	{% if user.liked_books.all %}
+		{% for book in user.liked_books.all %}
+		<div class="card shadow-sm mb-3 p-3">
+			<div class="d-flex justify-content-between align-itens-center">
+				<div>
+					<a href="/books/{{ book.id }}/" class="book-title-link">{{ book.title }}</a>
+					<p class="text-muted small mb-0">
+						by {{ book.uploaded_by.first_name }} {{ book.uploaded_by.last_name }}
+					</p>
+				</div>
+				<a href="/books/{{ book.id }}/unfavorite/" class="btn btn-sm btn-outline-danger">Remove</a>
+			</div>
+		</div>
+		{% endfor %}
+	{% else %}
+		<div class="text-center text-muted mt-5">
+			<p>You have not favorited any books yet.</p>
+			<a href="/books/" class="btn btn-primary btn-sm mt-2">Browse Books</a>
+		</div>
+	{% endif %}
+</div>
+{% endblock %}

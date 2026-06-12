@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}All Books {% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 960px;">
+	<div class="row g-4">
+		<!--Add Book----->
+		<div class="col-md-4">
+			<div class="card shadow-sm p-4">
+				<h5 class="fw-bold mb-3">Add a Book</h5>
+				<form action="/books/add/" method="POST">
+					{% csrf_token %}
+					<div class="mb-3">
+						<label for="form-label">Title</label>
+						<input type="text" name="title" class="form-control">
+					</div>
+					<div class="mb-3">
+						<label class="form-label">Description</label>
+						<textarea name="desc" class="form-control" rows="4"></textarea>
+					</div>
+					<button type="submit" class="btn btn-primary w-100">Add a Book</button>
+				</form>
+			</div>
+		</div>
+		<!------------All Books---------->
+		<div class="col-md-8">
+			<h5 class="fw-bold mb-3">All Books</h5>
+			{% if all_books %}
+				{% for book in all_books %}
+				<div class="card shadow-sm mb-3 p-3">
+					<div class="d-flex justify-content-between align-itens-start">
+						<div>
+							<a href="/books/{{ book.id }}/" class="book-title-link fs-6">{{ book.title }}</a>
+							<p class="text-muted small mb-1">
+								Added by {{ book.uploaded_by.first_name }}
+							</p>
+							<p class="text-muted small mb-0">
+								{{ book.users_who_like.count }} Favorite(s)
+							</p>
+						</div>
+					</div>
+					<div>
+						{% if user in book.users_who_like.all %}
+							<span class="badge bg-secendory">Already favorited</span>
+						{% else %}
+							<a href="/books/{{ book.id }}/favorite/" class="btn btn-sm btn-outline-primary">+ favorite</a>
+						{% endif %}
+					</div>
+				</div>
+
+			</div>
+			{% endfor %}
+		{% else %}
+			<p class="text-muted mt-4">No books yer. be the First to add one</p>
+		{% endif %}
+			
+		</div>
+	</div>
+</div>
+{% endblock %}

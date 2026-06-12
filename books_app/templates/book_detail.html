@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 760px;">
+	<a href="/books/" class="text-muted small d-block mb-3">Back to All Books</a>
+
+	<div class="card shadow-sm p-4 mb-4">
+		<div class="d-flex justify-content-between align-itens-start flex-wrap gap-2">
+			<div>
+				<h3 class="fw-bold mb-1">{{ book.title }}</h3>
+				<p class="text-muted small mb-0">
+					Added by <strong>{{ book.uploaded_by.first_name }} {{ book.uploaded_by.last_name }}</strong>
+				</p>
+				<p class="text-muted small">
+					{{ book.created_at|date:"M d, Y" }} . Last updated {{ book.updated_at|date:"M d, Y" }}
+				</p>
+			</div>
+			<div class="d-flex gap-2 flex-wrap">
+				{% if already_liked %}
+					<a href="/books/{{ book.id }}/unfavorite/" class="btn btn-sm btn-outline-seceondary">
+						Un-favorite
+					</a>
+				{% else %}
+					<a href="/books/{{ book.id }}/favorite/" class="btn btn-sm btn-outline-primary">Add to Favorites</a>
+					{% endif %}
+					{% if book.uploaded_by == user %}
+						<a href="/books/{{ book.id }}/edit/" class="btn btn-sm btn-outline-dark">Edit</a>
+						<a href="/books/{{ book.id }}/delete/" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this book>')">Delete</a>
+					{% endif %}
+			</div>
+		</div>
+		<hr>
+		<p>{{ book.desc }}</p>
+	</div>
+	<div class="card shadow-sm p-4">
+		<h6 class="fw-bold mb-3">Users who favorited this book ({{ book.users_who_like.count }})</h6>
+		{% if book.users_who_like.all %}
+			<ul class="list-unstyled mb-0">
+				{% for u in book.users_who_like.all %}
+					<li class="text-muted small py-1 border-bottom">
+						{{ u.first_name }} {{ u.last_name }}
+					</li>
+				{% endfor %}
+			</ul>
+		{% else %}
+			<p class="text-muted small mb-0">No favorites yet.</p>
+		{% endif %}
+	</div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{% block title %}Favorite Books {% endblock %}</title>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+	<style>
+		body { background-color: #f8f9fa; }
+		.navbar { background-color: #1e2d40; }
+		.navbar-brand, .nav-link { color: #f0f0f0 !important; }
+		.nav-link:hover { color: #aed6f1 !important; }
+		.btn-primary { background-color: #1e2d40; border-color: #1e2d40; }
+		.btn-primary:hover { background-color: #2e4060; border-color: #2e4060; }
+		.book-title-link { color: #1e2d40; text-decoration: none; font-weight: 600; }
+		.book-title-link:hover { color: #4a7fa5; text-decoration: underline; } 
+	</style>
+</head>
+<body>
+	{% if request.session.user_id %}
+		<nav class="navbar navbar-expend-ig mb-4">
+			<div class="container">
+				<div class="d-flex gap-3 align-itens-center">
+					<a class="nav-link" href="/my-favorites">my Favorites</a>
+					<a  class="nav-link" href="/logout/">Log Out</a>
+				</div>
+			</div>
+		</nav>
+	{% endif %}
+
+	{% if messages %}
+		<div class="container mt-2">
+			{% for msg in messages %}
+				<div class="alert alert-danger alert-dismissible fade show">
+					{{ msg }}
+					<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+				</div>
+			{% endfor %}
+		</div>
+	{% endif %}
+
+	{% block content %}{% endblock %}
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+	
+</body>
+</html>
